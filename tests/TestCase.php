@@ -64,6 +64,40 @@ abstract class TestCase extends AddonTestCase
     }
 
     /**
+     * The add-on manifest path for a parallel worker token, or null outside a
+     * parallel run. It is relative to the application's base path, because
+     * Statamic treats a Windows drive path as relative.
+     *
+     * @param  mixed  $token  The parallel worker token, or null outside a parallel run.
+     * @return ?string The worker's manifest path, or null without a usable token.
+     */
+    public static function addonsCachePath(mixed $token): ?string
+    {
+        return is_string($token) || is_int($token) ? "bootstrap/cache/test_{$token}_addons.php" : null;
+    }
+
+    /**
+     * Give each parallel worker its own add-on manifest, before the providers
+     * register. Testbench already separates `services.php` and `packages.php`,
+     * and on Windows two workers rewriting a shared `addons.php` can fail with
+     * "Access is denied".
+     *
+     * @param  Application  $app  The application being configured.
+     * @return list<class-string> The providers to register, in boot order.
+     */
+    #[\Override]
+    protected function getPackageProviders($app)
+    {
+        // Point Statamic's add-on manifest at this worker's file, if any
+        $manifest = self::addonsCachePath($_SERVER['TEST_TOKEN'] ?? null);
+        if ($manifest !== null) {
+            $_SERVER['STATAMIC_ADDONS_CACHE'] = $manifest;
+        }
+
+        return array_values(parent::getPackageProviders($app));
+    }
+
+    /**
      * Give the application an encryption key, which a Control Panel request
      * needs for its session, and register the REST and GraphQL routes.
      *
