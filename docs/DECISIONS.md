@@ -45,3 +45,11 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** A condition on the repository name: a rename of the template's name through a generated repository's files could carry the skip into it. Filling in the skeletons so that they pass: the placeholder text is what an add-on replaces. Removing the step from the template's copy: the add-ons would not inherit it.
 
 **Companion.** `UAMS-Web/statamic-addon-template#134`.
+
+## 2026-12-14: The `statamic/cms` floor is `^6.43.2` (#24)
+
+**Decision.** `composer.json` requires `statamic/cms` `^6.43.2`. The repository owner decided it for every repository.
+
+**Why.** `uams-web/patches-statamic-cms` pins an exact 6.43 release, and the version in use is on the 6.43 or later line, so the older releases `^6.35` allowed were not tested.
+
+**Rejected.** Keeping `^6.35`: it promises releases that nothing tests.
