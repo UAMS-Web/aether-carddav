@@ -81,6 +81,9 @@ jobs:
       # source. It never gates. `tests/Unit` boots nothing; no other directory is measured yet.
       changed-tests: true
       changed-tests-paths: tests/Unit
+      # Raises `statamic/cms` to the newest version `composer.json` allows, in the runner only, then
+      # runs `composer stan` and `composer test`. The committed lock stays on its held 6.43.x release.
+      compatibility-highest: true
 
   # Not in the chain: the repository's decision log has an order a person can break by hand.
   decision-log:
