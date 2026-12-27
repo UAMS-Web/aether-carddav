@@ -3,15 +3,6 @@
 **Getting started**
 
 - [Installation (README)](https://github.com/UAMS-Web/aether-carddav#installation)
-- [Walkthrough](Walkthrough.md)
-
-**Guides**
-
-- [Task guide](Task-guide.md)
-
-**Troubleshooting**
-
-- [Troubleshooting](Troubleshooting.md)
 
 **Reference**
 
